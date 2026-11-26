@@ -45,8 +45,10 @@ if vr("bck") is not None and vr("ws") is not None and vr("dout") is not None:
     del audiobusio
 
 if vr("i2sbus") is not None:
-    be.based.run("mknod i2s")
-    vr("node", be.api.getvar("return"))
+    be.api.setvar("argj", "mknod i2s")
+    be.api.subscript("/bin/mknod.py")
+    vr("node", be.api.getvar("out"))
+    be.api.setvar("out", None)
     be.api.subscript("/bin/stringproccessing/devid.py")
     be.devices["i2s"][vr("dev_id")] = vr("i2sbus")
     dmtex("I2S bus registered at /dev/i2s" + str(vr("dev_id")))
